@@ -1,82 +1,70 @@
-import React from 'react'
-import { assets, profileData } from '../assets/asstes'
-import { FaArrowRight, FaCode } from 'react-icons/fa6'
-import resume from '../assets/resume.pdf'
+import { LuArrowUpRight, LuDownload } from 'react-icons/lu'
+import { aboutFacts, assets, profile } from '../data/portfolio'
+import Reveal from './ui/Reveal'
+import SectionHeading from './ui/SectionHeading'
+
 function About() {
-    return (
-        <div id='About' className='py-20'>
-            <div className=' max-w-7xl mx-auto px-6'>
-                <div className='grid grid-cols-1 md:grid-cols-2 gap-12
-            items-center'>
-                    <div className='order-1'>
-                        <h2 className='text-4xl md:text-5xl font-bold mb-4'>
-                            <span className='text-teal-800'>About</span>
-                            <span>Me</span>
-                        </h2>
-                        <p className='text-md mb-2 leading-8'>JavaScript and Front-End professional with 4+ years of experience developing, debugging, reviewing, and maintaining
-                            web applications and ERP systems using JavaScript, AngularJS, jQuery, Node.js,React Js,Next Js, HTML, CSS, REST APIs, and
-                            Microsoft SQL Server.</p>
+  return (
+    <section id="about" className="relative py-24 sm:py-28">
+      <div className="mx-auto grid grid-cols-1 *:min-w-0 max-w-6xl gap-16 px-6 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
+        <div>
+          <SectionHeading
+            eyebrow="About me"
+            title={
+              <>
+                Engineer by craft,
+                <br />
+                <em>leader</em> by role.
+              </>
+            }
+          />
 
-                        <p className='text-md mb-2 leading-8'> Strong hands-on experience in client-side debugging, code analysis, API integration, troubleshooting, database
-                            querying, application behavior analysis, and performance optimization. Experienced in investigating application issues
-                            by tracing execution flow across frontend, backend APIs, and database layers to identify root causes and implement
-                            reliable solutions.
-                        </p>
-                        < p className='text-md mb-2 leading-8'>
-                            Strong understanding of JavaScript fundamentals including scope, closures, callbacks, objects, prototypes,
-                            asynchronous execution, DOM manipulation, and object-oriented programming. Interested in applying this experience
-                            to web application security, browser extension analysis, malicious JavaScript detection, vulnerability assessment, and
-                            static/dynamic code analysis.</p>
-                        <p className='text-md mb-2 leading-8'>Currently expanding knowledge in React.js, TypeScript, secure coding practices, application security, SAST/DAST
-                            concepts, JavaScript obfuscation/de-obfuscation, and modern frontend architecture.
-                    </p>
-                    <div className='flex flex-col sm:flex-row items-center
-                    justify-between gap-6 mb-6'>
-                        {
-                            profileData.map((data,index)=>(
-
-                                <div key={index} className='w-full h-55 sm:w-50 p-6 border border-zinc-600
-                                rounded hover:border-b-4 hover:border-r-4 hover:border-b-zinc-800
-                                hover:border-r-zinc-800 transition duration-300 hover:-translate-y-1'>
-                               
-                                <FaCode className='text-3xl mb-4'/>
-                                <h1 className='text-xl font-bold mb-4 '>{data.title}</h1>
-                               <p>{data.technologies.join(', ')}</p>
-                                </div>
-
-                            ))
-                        }
-                    </div>
-                 <a
-    href={resume}
-    download="Rushikesh-Kharche-Resume.pdf"
-    className="w-full px-10 py-4 border border-zinc-800
-               text-center rounded-full
-               flex items-center justify-center gap-2
-               cursor-pointer text-slate-500
-               hover:text-slate-800 hover:bg-gray-300
-               hover:-translate-y-1
-               transition duration-300"
->
-    Resume
-    <FaArrowRight className="text-gray-500 text-sm" />
-</a>
-                     </div>
-                        <div className='order-1 lg:order-2 flex justify-center'>
-                            <div className=' relative w-full max-w-md'>
-                                <div className='rounded overflow-hidden'>
-                                    <img className='w-full h-full object-cover
-                                    ' src={assets.profileImg} alt='profile'/>
-                                </div>
-
-                            </div>
-                        </div>
-                </div>
-            </div>
-
+          <Reveal delay={120} className="mt-10 grid gap-3 sm:grid-cols-2">
+            {aboutFacts.map(({ icon: Icon, label, value }) => (
+              <div key={label} className="card p-5">
+                <Icon className="text-xl text-brand-300" />
+                <p className="mt-4 font-mono text-[11px] tracking-[0.16em] text-slate-500 uppercase">{label}</p>
+                <p className="mt-1.5 text-sm leading-snug font-medium text-slate-200">{value}</p>
+              </div>
+            ))}
+          </Reveal>
         </div>
-        
-  
+
+        <Reveal delay={100} className="space-y-6 text-base leading-[1.8] text-slate-400 sm:text-[17px] lg:pt-14">
+          <p className="text-xl leading-relaxed font-medium text-slate-200 sm:text-2xl">
+            I&apos;m a Senior Developer at {profile.company}, where I&apos;ve spent 4+ years building web
+            applications and ERP systems for education, healthcare and service businesses.
+          </p>
+          <p>
+            My work spans the full stack: React and Next.js on the front end, Node.js and REST APIs behind them,
+            and SQL Server and MySQL underneath. I enjoy tracing problems across every layer, from the browser to
+            the database, until I find the real root cause.
+          </p>
+          <p>
+            Alongside development, <span className="text-slate-200">I now lead the team.</span> I break requirements
+            into clear tasks, assign them to the right people, track progress, review code and clear blockers, so
+            we deliver on time without cutting corners. I&apos;m also the team&apos;s point of contact for client
+            demos, requirement discussions and feedback.
+          </p>
+          <p>
+            We build with <span className="text-slate-200">Claude</span> across our React and Next.js projects, and
+            I use it to develop Flutter apps as well, most recently a four-app suite for schools covering students,
+            parents, teachers and administrators.
+          </p>
+
+          <div className="flex flex-wrap gap-3 pt-4">
+            <a href={assets.resume} download={profile.resumeFileName} className="btn-primary">
+              Download resume
+              <LuDownload />
+            </a>
+            <a href="#experience" className="btn-ghost">
+              See experience
+              <LuArrowUpRight />
+            </a>
+          </div>
+        </Reveal>
+      </div>
+    </section>
   )
 }
 
